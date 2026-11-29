@@ -8,6 +8,10 @@
 * Note: With Matplotlib 3.11, displayed math is positioned slightly differently, as Matplotlib now
     reports a different height for it.
 * Fixed: sphinx-build now exits with a non-zero status when rst2pdf cannot generate a PDF (PR #1327)
+* Changed: SVG support now requires svglib 2.2.0 or newer (PR #1316)
+* Note: With svglib 2.2+, SVGs with unitless dimensions and no explicit width or height in reStructuredText
+    render 25% smaller (using the standard 96 dpi SVG/CSS conversion), and text sized in ``px`` renders at
+    its intended proportion relative to the drawing.
 
 
 0.105 (2026-03-09)
