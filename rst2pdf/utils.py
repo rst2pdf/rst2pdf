@@ -36,11 +36,24 @@ def parseRaw(data, node):
         PageCounter = pc
 
     elements = []
-    lines = data.splitlines()
-    for line in lines:
+    for line_number, line in enumerate(data.splitlines(), start=1):
         lexer = shlex.shlex(line, punctuation_chars=True)
         lexer.whitespace += ','
-        tokens = list(lexer)
+        tokens = []
+        try:
+            tokens.extend(lexer)
+        except ValueError as error:
+            command = " in TextAnnotation" if tokens[:1] == ['TextAnnotation'] else ""
+            location = f"line {line_number} of raw PDF content"
+            source = node.get('source') if node is not None else None
+            if source:
+                location += f" from {source}"
+            else:
+                location += (
+                    f" (Docutils reports the directive {nodeid(node)}. "
+                    "For a sliced include, this can be relative to the slice.)"
+                )
+            raise ValueError(f"{error}{command} at {location}") from error
         if not tokens:
             continue  # Empty line
         command = tokens[0]
