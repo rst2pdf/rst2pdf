@@ -2255,30 +2255,15 @@ To use it in your existing Sphinx project you need to do the following:
     # Enable smart quotes (1, 2 or 3) or disable by setting to 0
     pdf_smartquotes = 0
 
-3. (Optional) Modify your ``Makefile`` or ``make.bat`` file
+3. Build the PDF. If you created your project with ``sphinx-quickstart``,
+   run ``make pdf`` on Unix or ``make.bat pdf`` on Windows from the directory
+   containing the generated build files. Both scripts pass the ``pdf`` target
+   to ``sphinx-build -M``, so you don't need to edit either file.
 
-    For ``Makefile`` (on \*nix systems)
+   You can also run ``sphinx-build`` directly. For example, from the directory
+   containing ``conf.py`` and ``index.rst``, run::
 
-    .. code-block:: makefile
-
-        pdf:
-            $(SPHINXBUILD) -b pdf $(ALLSPHINXOPTS) _build/pdf
-            @echo
-            @echo "Build finished. The PDF files are in _build/pdf."
-
-    For ``make.bat`` (on Windows):
-
-    .. code-block:: bat
-
-        if "%1" == "pdf" (
-            %SPHINXBUILD% -b pdf %ALLSPHINXOPTS% %BUILDDIR%/pdf
-            echo.
-            echo.Build finished. The PDF files are in %BUILDDIR%/pdf
-            goto end
-        )
-
-Then you can run ``make pdf`` or ``sphinx-build -b pdf ...`` similar to how you
-did it before.
+       sphinx-build -b pdf . _build/pdf
 
 .. _sphinx: http://sphinx.pocoo.org
 
