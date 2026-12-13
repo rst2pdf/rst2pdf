@@ -78,11 +78,17 @@ class HandleTitleReference(FontHandler, docutils.nodes.title_reference):
 class HandleReference(NodeHandler, docutils.nodes.reference):
     def get_pre_post(self, client, node, replaceEnt):
         pre, post = '', ''
+        # Sphinx gives citation references an id so the citation can link
+        # back. Emit those ids as anchors or the backlink has no destination.
+        for i in node.get('ids', []):
+            if i not in client.targets:
+                pre += u'<a name="%s"/>' % i
+                client.targets.append(i)
         uri = node.get('refuri')
         if uri:
             # Issue 366: links to "#" make no sense in a PDF
             if uri == "#":
-                return "", ""
+                return pre, ""
             if uri.startswith('#'):
                 pass
             elif client.baseurl:  # Need to join the uri with the base url
