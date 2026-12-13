@@ -43,12 +43,12 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 4928
+/Length 4940
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
-1 0 0 1 269.9818 708.6223 cm
+1 0 0 1 276.8958 722.7226 cm
 q
 0 0 0 rg
 BT /F2 10 Tf 12 TL ET
@@ -62,7 +62,7 @@ BT /F2 10 Tf 12 TL ET
 q
 1 0 0 1 0 0 cm
 q
-1 0 0 -1 0 60 cm
+.75 0 0 -0.75 0 45 cm
 q
 1 0 0 1 0 0 cm
 q
@@ -144,14 +144,14 @@ Q
 Q
 Q
 q
-1 0 0 1 57.02362 690.6223 cm
+1 0 0 1 57.02362 704.7226 cm
 q
 0 0 0 rg
 BT 1 0 0 1 0 2 Tm /F1 10 Tf 12 TL (The second image is 3x the first) Tj T* ET
 Q
 Q
 q
-3 0 0 3 214.67 515.4182 cm
+3 0 0 3 235.4119 571.8196 cm
 q
 0 0 0 rg
 BT /F2 10 Tf 12 TL ET
@@ -165,7 +165,7 @@ BT /F2 10 Tf 12 TL ET
 q
 1 0 0 1 0 0 cm
 q
-1 0 0 -1 0 60 cm
+.75 0 0 -0.75 0 45 cm
 q
 1 0 0 1 0 0 cm
 q
@@ -270,8 +270,8 @@ xref
 0000000619 00000 n 
 0000000876 00000 n 
 0000000935 00000 n 
-0000005914 00000 n 
-0000005954 00000 n 
+0000005926 00000 n 
+0000005966 00000 n 
 trailer
 <<
 /ID 
@@ -283,5 +283,5 @@ trailer
 /Size 11
 >>
 startxref
-5988
+6000
 %%EOF
