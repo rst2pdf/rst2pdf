@@ -52,7 +52,7 @@ mathsupport = ["matplotlib"]
 plantumlsupport = ["plantuml"]
 rawhtmlsupport = ["xhtml2pdf"]
 sphinx = ["sphinx>=8.2"]
-svgsupport = ["svglib"]
+svgsupport = ["svglib>=2.2.0"]
 
 [project.scripts]
 rst2pdf = "rst2pdf.createpdf:main"

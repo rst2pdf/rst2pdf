@@ -1,6 +1,23 @@
 
-0.105 (2026-01-09)
+{next}
+------
+
+* Added: We now support Python 3.15 (PR #1321)
+* Added: Support for Matplotlib 3.11 (PR #1315)
+* Note: With Matplotlib 3.11, displayed math is positioned slightly differently, as Matplotlib now
+    reports a different height for it.
+* Changed: SVG support now requires svglib 2.2.0 or newer (PR #1316)
+* Note: With svglib 2.2+, SVGs with unitless dimensions and no explicit width or height in reStructuredText
+    render 25% smaller (using the standard 96 dpi SVG/CSS conversion), and text sized in ``px`` renders at
+    its intended proportion relative to the drawing.
+* Fixed: sphinx-build now exits with a non-zero status when rst2pdf cannot generate a PDF (PR #1327)
+* Fixed: Sphinx builds no longer fail with "format not resolved" when a document has citations (PR #1319)
+* Removed: Support for Python 3.10. Python 3.11 is the new minimum supported version of Python. (PR #1321)
+
+
+0.105 (2026-03-09)
 ------------------
+
 * Changed: We have updated our dependencies to support the latest version of packaging (v)26 and pytest (v9)
 
 
@@ -21,6 +38,7 @@
 
 0.103.1 (2024-12-24)
 --------------------
+
 * Changed: Updated pyproject classifiers to include Python 3.13 (PR #1258)
 * Changed: Various project changes to allow releasing using uv (PR #1255, PR #1256, PR #1257)
 
