@@ -78,11 +78,8 @@ class HandleTitleReference(FontHandler, docutils.nodes.title_reference):
 class HandleReference(NodeHandler, docutils.nodes.reference):
     def get_pre_post(self, client, node, replaceEnt):
         pre, post = '', ''
-        # A reference can itself be the destination of another link: the
-        # contents transformation gives every entry it generates an id and
-        # then points the section title back at it.  Emit those ids as
-        # anchors, the way the docutils writers do, or such a link ends up
-        # naming a destination that is nowhere in the document.
+        # Sphinx gives citation references an id so the citation can link
+        # back. Emit those ids as anchors or the backlink has no destination.
         for i in node.get('ids', []):
             if i not in client.targets:
                 pre += u'<a name="%s"/>' % i
