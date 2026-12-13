@@ -12,6 +12,8 @@
     its intended proportion relative to the drawing.
 * Fixed: sphinx-build now exits with a non-zero status when rst2pdf cannot generate a PDF (PR #1327)
 * Fixed: Sphinx builds no longer fail with "format not resolved" when a document has citations (PR #1319)
+* Fixed: ``keepWithNext`` is now honoured when the document is built more than once (such as when
+  a header or footer contains ``###Total###``). (PR #1310)
 * Removed: Support for Python 3.10. Python 3.11 is the new minimum supported version of Python. (PR #1321)
 
 
