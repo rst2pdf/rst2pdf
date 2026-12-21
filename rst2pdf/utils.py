@@ -14,6 +14,26 @@ from .styles import adjustUnits
 PageCounter = None
 
 
+def _join_quoted_lines(lines):
+    """Yield commands, joining lines when a quoted argument spans several.
+
+    A line whose quotes are not closed is joined with the following line(s),
+    separated by a newline, until the quotes balance. If they never do, the
+    remaining text is yielded as-is so that the lexer reports the problem.
+    """
+    pending = None
+    for line in lines:
+        pending = line if pending is None else pending + '\n' + line
+        try:
+            list(shlex.shlex(pending, punctuation_chars=True))
+        except ValueError:
+            continue
+        yield pending
+        pending = None
+    if pending is not None:
+        yield pending
+
+
 def parseRaw(data, node):
     """Parse and process a simple DSL to handle creation of flowables.
 
@@ -26,7 +46,7 @@ def parseRaw(data, node):
     * Spacer width, height
     * Transition
     * SetPageCounter
-    * TextAnnotation "text of annotation" x_begin=-1 y_begin=-1 x_end=-1 y_end=-1
+    * TextAnnotation "text of annotation (may span several lines)" x_begin=-1 y_begin=-1 x_end=-1 y_end=-1
 
     """
     global PageCounter
@@ -36,8 +56,7 @@ def parseRaw(data, node):
         PageCounter = pc
 
     elements = []
-    lines = data.splitlines()
-    for line in lines:
+    for line in _join_quoted_lines(data.splitlines()):
         lexer = shlex.shlex(line, punctuation_chars=True)
         lexer.whitespace += ','
         tokens = list(lexer)

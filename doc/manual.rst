@@ -1876,6 +1876,9 @@ The syntax is this::
 The optional position is a set of 4 numbers for ``x_begin``, ``y_begin`,
 ``x_end`` and ``y_end``
 
+The text can span several lines: a quoted argument is continued until its closing
+quote, and the line breaks are kept in the annotation.
+
 Raw HTML
 ~~~~~~~~
 
