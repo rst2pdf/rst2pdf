@@ -53,6 +53,29 @@ default settings.
 However, if you want to customize the output, or are just curious to see what
 can be done, let's continue.
 
+Calling rst2pdf from Python
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can also invoke the command-line entry point from a Python script.
+Pass a list of command-line arguments (without the program name) to
+``rst2pdf.createpdf.main()``. This function calls ``sys.exit()``, so catch
+``SystemExit`` if your script needs to continue after conversion.
+
+.. code-block:: python
+
+    from rst2pdf.createpdf import main
+
+    try:
+        main(["input.rst", "-o", "output.pdf"])
+    except SystemExit as exc:
+        if exc.code != 0:
+            raise RuntimeError(f"rst2pdf failed (exit code {exc.code})") from exc
+        print("PDF created successfully.")
+
+This example reports success when rst2pdf exits with code zero and raises
+an error otherwise. It uses the same entry point as the command-line
+interface, rather than a separate library API.
+
 Related Reading
 ~~~~~~~~~~~~~~~
 
