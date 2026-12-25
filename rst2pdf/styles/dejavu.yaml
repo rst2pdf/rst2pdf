@@ -1,4 +1,13 @@
 fontsAlias:
   fontSans: DejaVu Sans
+  fontSansBold: DejaVuSans-Bold
+  fontSansItalic: DejaVuSans-Oblique
+  fontSansBoldItalic: DejaVuSans-BoldOblique
   fontMono: DejaVu Sans Mono
+  fontMonoBold: DejaVuSansMono-Bold
+  fontMonoItalic: DejaVuSansMono-Oblique
+  fontMonoBoldItalic: DejaVuSansMono-BoldOblique
   fontSerif: DejaVu Serif
+  fontSerifBold: DejaVuSerif-Bold
+  fontSerifItalic: DejaVuSerif-Italic
+  fontSerifBoldItalic: DejaVuSerif-BoldItalic

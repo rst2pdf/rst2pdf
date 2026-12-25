@@ -14,6 +14,7 @@
 * Fixed: Sphinx builds no longer fail with "format not resolved" when a document has citations (PR #1319)
 * Fixed: ``keepWithNext`` is now honoured when the document is built more than once (such as when
   a header or footer contains ``###Total###``). (PR #1310)
+* Fixed: The ``dejavu`` stylesheet now uses DejaVu fonts for bold and italic styles as well. (Issue #1220)
 * Removed: Support for Python 3.10. Python 3.11 is the new minimum supported version of Python. (PR #1321)
 
 
