@@ -1486,6 +1486,13 @@ You can use the ``code-block`` directive with an external file, using the
 
 This will give a warning if ``my_script.py`` doesn't exist or can't be opened.
 
+The standard Docutils ``include`` directive also supports syntax highlighting
+with ``:code:``. Add ``:number-lines:`` to show line numbers::
+
+  .. include:: my_script.py
+     :code: python
+     :number-lines:
+
 Include with Boundaries
 ***********************
 

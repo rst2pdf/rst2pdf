@@ -548,6 +548,9 @@ class RstToPdf(object):
                 ] = self.strip_elements_with_classes
                 settings_overrides['exit_status_level'] = 3
                 settings_overrides['halt_level'] = 3
+                # Docutils highlights :code: includes itself. Our Pygments
+                # stylesheets use the short token names (e.g. "k" for keyword).
+                settings_overrides['syntax_highlight'] = 'short'
 
                 try:
                     self.doctree = docutils.core.publish_doctree(
