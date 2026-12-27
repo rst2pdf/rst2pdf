@@ -177,7 +177,7 @@ class HandleTGroup(NodeHandler, docutils.nodes.tgroup):
         if hasHead:
             for cmd in client.styles.tstyleHead(headRows):
                 st.add(*cmd)
-        rtr = client.repeat_table_rows
+        rtr = headRows if client.repeat_table_rows else 0
 
         t = DelayedTable(data, colWidths, st, rtr)
         if style.alignment == TA_LEFT:
