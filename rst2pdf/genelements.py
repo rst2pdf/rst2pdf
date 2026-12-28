@@ -806,9 +806,23 @@ class HandleLine(NodeHandler, docutils.nodes.line):
             parent = parent.parent
         p_class = (parent.get('classes') or ['line'])[0]
         qstyle = copy(client.styles[p_class])
+        # Use line spacing for values inherited from bodytext. Keep any
+        # overrides made by the class or its intermediate parent styles.
+        if p_class != 'line':
+            spacing = {'spaceBefore', 'spaceAfter'}
+            # Leading may have been calculated for a different font size.
+            if qstyle.fontSize == client.styles['line'].fontSize:
+                spacing.add('leading')
+            base = qstyle
+            while base and base.name in client.styles.stylesheet:
+                if base is client.styles['bodytext']:
+                    for attr in spacing:
+                        setattr(qstyle, attr, getattr(client.styles['line'], attr))
+                    break
+                spacing.difference_update(client.styles.stylesheet[base.name])
+                base = base.parent
         # Indent .5em per indent unit
         i = node.__dict__.get('indent', 0)
-        # qstyle = copy(client.styles['line'])
         qstyle.leftIndent += client.styles.adjustUnits("0.5em") * i
         text = client.gather_pdftext(node)
         if not text:  # empty line
