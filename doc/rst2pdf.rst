@@ -65,10 +65,16 @@ OPTIONS
                     Default=None
 
 --header=HEADER
-                    Page header if not specified in the document.
+                    Default page header. Use ``\n`` for a line break.
+
+--header-file=FILE
+                    Read the default page header from a reStructuredText file.
 
 --footer=FOOTER
-                    Page footer if not specified in the document.
+                    Default page footer. Use ``\n`` for a line break.
+
+--footer-file=FILE
+                    Read the default page footer from a reStructuredText file.
 
 --section-header-depth=N
                     Sections up to this dept will be used in the header
