@@ -1,3 +1,7 @@
 styles:
   base:
     fontSize: 12
+  item-list:
+    colWidths:
+    - 28pt
+    - null
