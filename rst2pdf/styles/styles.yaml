@@ -394,6 +394,8 @@ styles:
     hyphenation: false
     parent: normal
     wordWrap: null
+  ln:
+    parent: linenumber
   normal:
     parent: base
   note:
