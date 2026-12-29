@@ -514,6 +514,32 @@ class RstToPdf(object):
                 return path
         return None
 
+    def render_cover(self):
+        """Return the cover page as reStructuredText."""
+        template_dirs = [
+            self.basedir,
+            os.path.expanduser('~/.rst2pdf'),
+            os.path.join(self.PATH, 'templates'),
+        ]
+        cover_path = self.find_cover(template_dirs)
+        if cover_path:
+            # Add the cover's directory to the template_dirs list and load the cover by name
+            cover_dir, cover_name = os.path.split(cover_path)
+            template_dirs.insert(0, cover_dir)
+        else:
+            log.error("Can't find cover template %s, using default" % self.custom_cover)
+            cover_name = 'cover.tmpl'
+
+        jinja_env = jinja2.Environment(
+            loader=DependencyRecordingFileSystemLoader(
+                template_dirs,
+                record_dependencies=self.record_dependencies,
+            ),
+            autoescape=jinja2.select_autoescape(['html', 'xml']),
+        )
+        template = jinja_env.get_template(cover_name)
+        return template.render(title=self.doc_title, subtitle=self.doc_subtitle)
+
     def createPdf(
         self,
         text=None,
@@ -612,35 +638,10 @@ class RstToPdf(object):
             log.error("Cannot generate PDF, exiting")
             return 1
 
-        template_dirs = [
-            self.basedir,
-            os.path.expanduser('~/.rst2pdf'),
-            os.path.join(self.PATH, 'templates'),
-        ]
-        cover_path = self.find_cover(template_dirs)
-        if cover_path:
-            # Add the cover's directory to the template_dirs list and load the cover by name
-            cover_dir, cover_name = os.path.split(cover_path)
-            template_dirs.insert(0, cover_dir)
-        else:
-            log.error("Can't find cover template %s, using default" % self.custom_cover)
-            cover_name = 'cover.tmpl'
-
-        jinja_env = jinja2.Environment(
-            loader=DependencyRecordingFileSystemLoader(
-                template_dirs,
-                record_dependencies=self.record_dependencies,
-            ),
-            autoescape=jinja2.select_autoescape(['html', 'xml']),
-        )
-        template = jinja_env.get_template(cover_name)
-
-        # Feed data to the template, get restructured text.
-        cover_text = template.render(title=self.doc_title, subtitle=self.doc_subtitle)
-
         # This crashes sphinx because .. class:: in sphinx is
         # something else. Ergo, pdfbuilder does it in its own way.
         if not self.sphinx:
+            cover_text = self.render_cover()
             elements = (
                 self.gen_elements(
                     publish_secondary_doctree(cover_text, self.doctree, source_path)
