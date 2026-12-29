@@ -41,6 +41,7 @@ def parseRaw(data, node):
         lexer.whitespace += ','
         tokens = []
         try:
+            # extend() keeps the tokens read before an error
             tokens.extend(lexer)
         except ValueError as error:
             command = " in TextAnnotation" if tokens[:1] == ['TextAnnotation'] else ""
