@@ -307,8 +307,11 @@ Here's an example configuration file showing the expected format:
     # Language to be used for hyphenation support
     language="en_US"
 
+Other ways to run rst2pdf
+-------------------------
+
 Pipe usage
-----------
+~~~~~~~~~~
 
 If no input nor output are provided, ``stdin`` and ``stdout`` will be used
 respectively.
@@ -329,6 +332,29 @@ If output is set to dash (``-``), output goes to ``stdout``::
 
     rst2pdf -o - readme.txt > output.pdf
 
+
+Calling rst2pdf from Python
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can also invoke the command-line entry point from a Python script.
+Pass a list of command-line arguments (without the program name) to
+``rst2pdf.createpdf.main()``. This function calls ``sys.exit()``, so catch
+``SystemExit`` if your script needs to continue after conversion.
+
+.. code-block:: python
+
+    from rst2pdf.createpdf import main
+
+    try:
+        main(["input.rst", "-o", "output.pdf"])
+    except SystemExit as exc:
+        if exc.code != 0:
+            raise RuntimeError(f"rst2pdf failed (exit code {exc.code})") from exc
+        print("PDF created successfully.")
+
+This example reports success when rst2pdf exits with code zero and raises
+an error otherwise. It uses the same entry point as the command-line
+interface, rather than a separate library API.
 
 Images
 ------
