@@ -565,6 +565,27 @@ You can get the same behaviour as with rst2html by specifying
 (in other words, not footnotes, but "in-the-middle-of-text-notes" or just plain
 notes.)
 
+Cover Pages
+~~~~~~~~~~~
+
+The title and subtitle at the start of your document are laid out using a
+template, ``cover.tmpl`` by default. The default template doesn't add a page
+break, so there is no separate cover page. Use ``--custom-cover`` (or
+``custom_cover`` in the configuration file) to choose another one. You can give
+an absolute path or a relative one. Relative paths are looked for in these
+places, in order:
+
+1. The directory containing your document
+2. ``~/.rst2pdf``
+3. The templates included with rst2pdf
+4. The current directory
+
+If the template can't be found, rst2pdf logs an error and uses the default.
+
+Sphinx builds are different: they use ``sphinxcover.tmpl`` by default. Set
+``pdf_cover_template`` to use another template, or set ``pdf_use_coverpage`` to
+``False`` for no cover.
+
 
 Customizing PDF Output
 ----------------------
