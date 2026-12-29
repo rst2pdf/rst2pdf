@@ -317,8 +317,11 @@ Here's an example configuration file showing the expected format:
     # Language to be used for hyphenation support
     language="en_US"
 
+Other ways to run rst2pdf
+-------------------------
+
 Pipe usage
-----------
+~~~~~~~~~~
 
 If no input nor output are provided, ``stdin`` and ``stdout`` will be used
 respectively.
@@ -339,6 +342,29 @@ If output is set to dash (``-``), output goes to ``stdout``::
 
     rst2pdf -o - readme.txt > output.pdf
 
+
+Calling rst2pdf from Python
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can also invoke the command-line entry point from a Python script.
+Pass a list of command-line arguments (without the program name) to
+``rst2pdf.createpdf.main()``. This function calls ``sys.exit()``, so catch
+``SystemExit`` if your script needs to continue after conversion.
+
+.. code-block:: python
+
+    from rst2pdf.createpdf import main
+
+    try:
+        main(["input.rst", "-o", "output.pdf"])
+    except SystemExit as exc:
+        if exc.code != 0:
+            raise RuntimeError(f"rst2pdf failed (exit code {exc.code})") from exc
+        print("PDF created successfully.")
+
+This example reports success when rst2pdf exits with code zero and raises
+an error otherwise. It uses the same entry point as the command-line
+interface, rather than a separate library API.
 
 Images
 ------
@@ -583,6 +609,27 @@ You can get the same behaviour as with rst2html by specifying
 ``--inline-footnotes``, and then the footnotes will appear where you put them
 (in other words, not footnotes, but "in-the-middle-of-text-notes" or just plain
 notes.)
+
+Cover Pages
+~~~~~~~~~~~
+
+The title and subtitle at the start of your document are laid out using a
+template, ``cover.tmpl`` by default. The default template doesn't add a page
+break, so there is no separate cover page. Use ``--custom-cover`` (or
+``custom_cover`` in the configuration file) to choose another one. You can give
+an absolute path or a relative one. Relative paths are looked for in these
+places, in order:
+
+1. The directory containing your document
+2. ``~/.rst2pdf``
+3. The templates included with rst2pdf
+4. The current directory
+
+If the template can't be found, rst2pdf logs an error and uses the default.
+
+Sphinx builds are different: they use ``sphinxcover.tmpl`` by default. Set
+``pdf_cover_template`` to use another template, or set ``pdf_use_coverpage`` to
+``False`` for no cover.
 
 
 Customizing PDF Output
@@ -2300,30 +2347,15 @@ To use it in your existing Sphinx project you need to do the following:
     # Enable smart quotes (1, 2 or 3) or disable by setting to 0
     pdf_smartquotes = 0
 
-3. (Optional) Modify your ``Makefile`` or ``make.bat`` file
+3. Build the PDF. If you created your project with ``sphinx-quickstart``,
+   run ``make pdf`` on Unix or ``make.bat pdf`` on Windows from the directory
+   containing the generated build files. Both scripts pass the ``pdf`` target
+   to ``sphinx-build -M``, so you don't need to edit either file.
 
-    For ``Makefile`` (on \*nix systems)
+   You can also run ``sphinx-build`` directly. For example, from the directory
+   containing ``conf.py`` and ``index.rst``, run::
 
-    .. code-block:: makefile
-
-        pdf:
-            $(SPHINXBUILD) -b pdf $(ALLSPHINXOPTS) _build/pdf
-            @echo
-            @echo "Build finished. The PDF files are in _build/pdf."
-
-    For ``make.bat`` (on Windows):
-
-    .. code-block:: bat
-
-        if "%1" == "pdf" (
-            %SPHINXBUILD% -b pdf %ALLSPHINXOPTS% %BUILDDIR%/pdf
-            echo.
-            echo.Build finished. The PDF files are in %BUILDDIR%/pdf
-            goto end
-        )
-
-Then you can run ``make pdf`` or ``sphinx-build -b pdf ...`` similar to how you
-did it before.
+       sphinx-build -b pdf . _build/pdf
 
 .. _sphinx: http://sphinx.pocoo.org
 
