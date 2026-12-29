@@ -1,0 +1,4 @@
+styles:
+  wide-lines:
+    parent: right
+    leading: 16
