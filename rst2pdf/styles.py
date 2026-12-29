@@ -618,9 +618,11 @@ class StyleSheet(object):
                         'Stylesheet "%s" in outdated format, recommend converting to YAML'
                         % (fname)
                     )
-                    return rson_loads(open(fname).read())
+                    with open(fname, encoding='utf-8') as fh:
+                        return rson_loads(fh.read())
                 # Otherwise assume yaml/yml
-                return yaml.safe_load(open(fname).read())
+                with open(fname, encoding='utf-8') as fh:
+                    return yaml.safe_load(fh.read())
             except ValueError as e:  # Error parsing the JSON data
                 log.critical('Error parsing stylesheet "%s": %s' % (fname, str(e)))
             except IOError as e:  # Error opening the ssheet
