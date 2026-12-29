@@ -18,7 +18,8 @@
 * Fixed: The ``dejavu`` stylesheet now uses DejaVu fonts for bold and italic styles as well. (PR #1342)
 * Fixed: ``--repeat-table-rows`` now repeats all the header rows of a table, rather than only the first row, and
   no longer repeats the first row of a table without a header (Issue #1120)
-* Fixed: Images referenced by URL keep their file extension when downloaded, so SVGs referenced by URL are recognised (PR #1334)
+* Fixed: Images referenced by URL keep their file extension when downloaded, so SVGs referenced by URL are recognised,
+  and an SVG used as a substitution on its own (such as in a table cell) is now drawn rather than lost (PR #1334)
 * Removed: Support for Python 3.10. Python 3.11 is the new minimum supported version of Python. (PR #1321)
 
 
