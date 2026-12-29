@@ -16,12 +16,8 @@ import tempfile
 import urllib.request
 
 from packaging import version
+import pymupdf
 import pytest
-
-try:
-    import fitz
-except ImportError:
-    import fitz_old as fitz
 
 
 ROOT_DIR = os.path.realpath(os.path.dirname(__file__))
@@ -115,7 +111,7 @@ def _get_pages(pdf):
 
 def compare_pdfs(path_a, path_b):
     try:
-        pdf_a = fitz.open(path_a)
+        pdf_a = pymupdf.open(path_a)
     except RuntimeError:
         pytest.fail(
             'Reference file at %r is not a valid PDF.'
@@ -124,7 +120,7 @@ def compare_pdfs(path_a, path_b):
         )
 
     try:
-        pdf_b = fitz.open(path_b)
+        pdf_b = pymupdf.open(path_b)
     except RuntimeError:
         pytest.fail(
             'Output file at %r is not a valid PDF.'
