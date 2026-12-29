@@ -462,6 +462,18 @@ class PDFBuilder(Builder):
                 pass
 
 
+def index_link(text, uri):
+    """Return the reStructuredText for one link in the generated index.
+
+    ``uri`` comes from Sphinx and already holds the target id, so it is
+    used as given.  The link is anonymous so that the index does not
+    define targets of its own.  An entry without a URI stays plain text.
+    """
+    if not uri:
+        return text
+    return '`%s <%s>`__' % (text, uri)
+
+
 def genindex_nodes(genindexentries):
     indexlabel = _('Index')
     indexunder = '=' * len(indexlabel)
@@ -472,9 +484,9 @@ def genindex_nodes(genindexentries):
         for entryname, entryvalue in entries:
             links, subitems = entryvalue[0:2]
             if links:
-                output.append('`%s <#%s>`_' % (entryname, nodes.make_id(links[0][1])))
+                output.append(index_link(entryname, links[0][1]))
                 for i, link in enumerate(links[1:]):
-                    output[-1] += ' `[%s] <#%s>`_ ' % (i + 1, nodes.make_id(link[1]))
+                    output[-1] += ' ' + index_link('[%s]' % (i + 1), link[1]) + ' '
                 output.append('')
             else:
                 output.append(entryname)
@@ -482,10 +494,12 @@ def genindex_nodes(genindexentries):
                 for subentryname, subentrylinks in subitems:
                     if subentrylinks:
                         output.append(
-                            '    `%s <%s>`_' % (subentryname, subentrylinks[0])
+                            '    ' + index_link(subentryname, subentrylinks[0][1])
                         )
                         for i, link in enumerate(subentrylinks[1:]):
-                            output[-1] += ' `[%s] <%s>`_ ' % (i + 1, link)
+                            output[-1] += (
+                                ' ' + index_link('[%s]' % (i + 1), link[1]) + ' '
+                            )
                         output.append('')
                     else:
                         output.append(subentryname)
