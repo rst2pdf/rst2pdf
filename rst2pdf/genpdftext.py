@@ -9,7 +9,7 @@ import docutils.nodes
 from reportlab.platypus.paragraph import Paragraph
 
 from .basenodehandler import NodeHandler
-from .image import MyImage, missing
+from .image import MyImage, missing, retrieve_image
 
 
 class FontHandler(NodeHandler):
@@ -202,7 +202,15 @@ class HandleImage(NodeHandler, docutils.nodes.image):
     def get_text(self, client, node, replaceEnt):
         # First see if the image file exists, or else,
         # use image-missing.png
-        imgname = os.path.join(client.basedir, str(node.get("uri")))
+        uri = str(node.get("uri"))
+        if uri.split("://")[0].lower() not in ('http', 'ftp', 'https'):
+            imgname = os.path.join(client.basedir, uri)
+        else:
+            try:
+                imgname = retrieve_image(uri)
+                client.to_unlink.append(imgname)
+            except IOError:
+                imgname = missing
         try:
             w, h, kind = MyImage.size_for_node(node, client=client)
         except ValueError:

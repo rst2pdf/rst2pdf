@@ -34,6 +34,8 @@
 #####################################################################################
 
 from copy import copy
+import os
+from urllib.parse import urlparse
 
 import docutils.nodes
 import reportlab
@@ -189,8 +191,44 @@ class HandleTGroup(NodeHandler, docutils.nodes.tgroup):
         return [t]
 
 
+def lone_image(node):
+    """Return the image if it is the only content of ``node``, else None.
+
+    The image may be wrapped in a reference, as with ``:target:``.
+    """
+    children = [
+        child
+        for child in node.children
+        if not (isinstance(child, docutils.nodes.Text) and not child.strip())
+    ]
+    if len(children) != 1:
+        return None
+    child = children[0]
+    if isinstance(child, docutils.nodes.reference) and len(child.children) == 1:
+        child = child.children[0]
+    if isinstance(child, docutils.nodes.image):
+        return child
+    return None
+
+
+def is_svg(uri):
+    """True if the image URI (a path or a URL) names an SVG file."""
+    path = urlparse(uri).path if '://' in uri else uri
+    return os.path.splitext(path)[1].lower() in ('.svg', '.svgz')
+
+
 class HandleParagraph(NodeHandler, docutils.nodes.paragraph):
     def gather_elements(self, client, node, style):
+        # A paragraph holding only an SVG image (such as a substitution in a
+        # table cell) is drawn as an image flowable: inline images go through
+        # reportlab's <img> tag, which only takes raster images.
+        image = lone_image(node)
+        if (
+            image is not None
+            and is_svg(str(image.get('uri', '')))
+            and not node.get('ids')
+        ):
+            return client.gen_elements(image, style)
         return [Paragraph(client.gen_pdftext(node), style)]
 
     def get_pre_post(self, client, node, replaceEnt):
