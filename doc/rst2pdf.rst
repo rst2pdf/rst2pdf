@@ -101,7 +101,7 @@ The possible values are:
 
 
 --repeat-table-rows
-                    Repeats header row for each splitted table
+                    Repeats header rows for each splitted table
 
 --raw-html          Support embeddig raw HTML. Default: False
 

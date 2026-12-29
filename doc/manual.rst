@@ -181,7 +181,7 @@ Miscellaneous Options
    * - ``--inline-links``
      - Show targets in parentheses instead of active links.
    * - ``--repeat-table-rows``
-     - Repeat the header row for each split table.
+     - Repeat the header rows for each split table.
    * - ``--raw-html``
      - Support embedding raw HTML. Default: ``False``.
    * - ``--no-footnote-backlinks``

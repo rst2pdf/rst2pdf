@@ -1466,7 +1466,7 @@ def parse_commandline():
         action="store_true",
         dest='repeattablerows',
         default=False,
-        help='Repeats header row for each split table.',
+        help='Repeats header rows for each split table.',
     )
 
     def_raw_html = config.getValue("general", "raw_html", False)
