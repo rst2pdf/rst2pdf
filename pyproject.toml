@@ -65,8 +65,10 @@ Source = "https://github.com/rst2pdf/rst2pdf"
 "Bug Reports" = "https://github.com/rst2pdf/rst2pdf/issues"
 
 [tool.uv]
-required-version = ">=0.5.21"
+required-version = ">=0.9.8"
 cache-keys = [{ git = { commit = true, tags = true } }]
+# The tests only need PyMuPDF itself, and onnxruntime has no Python 3.15 wheels
+exclude-dependencies = ["onnxruntime", "pymupdf-layout", "pymupdf4llm"]
 
 [tool.black]
 line-length = 88
