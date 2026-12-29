@@ -506,6 +506,14 @@ class RstToPdf(object):
             style=style,
         )
 
+    def find_cover(self, template_dirs):
+        """Return the path to the custom cover template, or None if not found."""
+        for directory in [*template_dirs, os.getcwd()]:
+            path = os.path.join(directory, self.custom_cover)
+            if os.path.isfile(path):
+                return path
+        return None
+
     def createPdf(
         self,
         text=None,
@@ -604,27 +612,28 @@ class RstToPdf(object):
             log.error("Cannot generate PDF, exiting")
             return 1
 
-        # Find cover template, save it in cover_file
+        template_dirs = [
+            self.basedir,
+            os.path.expanduser('~/.rst2pdf'),
+            os.path.join(self.PATH, 'templates'),
+        ]
+        cover_path = self.find_cover(template_dirs)
+        if cover_path:
+            # Add the cover's directory to the template_dirs list and load the cover by name
+            cover_dir, cover_name = os.path.split(cover_path)
+            template_dirs.insert(0, cover_dir)
+        else:
+            log.error("Can't find cover template %s, using default" % self.custom_cover)
+            cover_name = 'cover.tmpl'
+
         jinja_env = jinja2.Environment(
             loader=DependencyRecordingFileSystemLoader(
-                [
-                    # added dir of the pathfile
-                    os.path.dirname(self.custom_cover),
-                    self.basedir,
-                    os.path.expanduser('~/.rst2pdf'),
-                    os.path.join(self.PATH, 'templates'),
-                ],
+                template_dirs,
                 record_dependencies=self.record_dependencies,
             ),
             autoescape=jinja2.select_autoescape(['html', 'xml']),
         )
-
-        try:
-            # finally get template in dirs list de filename
-            template = jinja_env.get_template(os.path.basename(self.custom_cover))
-        except jinja2.TemplateNotFound:
-            log.error("Can't find cover template %s, using default" % self.custom_cover)
-            template = jinja_env.get_template('cover.tmpl')
+        template = jinja_env.get_template(cover_name)
 
         # Feed data to the template, get restructured text.
         cover_text = template.render(title=self.doc_title, subtitle=self.doc_subtitle)
