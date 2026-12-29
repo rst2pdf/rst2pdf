@@ -1,0 +1,22 @@
+styles:
+  sans-italic:
+    parent: bodytext
+    fontName: fontSansItalic
+  sans-bold-italic:
+    parent: bodytext
+    fontName: fontSansBoldItalic
+  mono-bold-italic:
+    parent: bodytext
+    fontName: fontMonoBoldItalic
+  serif:
+    parent: bodytext
+    fontName: fontSerif
+  serif-bold:
+    parent: bodytext
+    fontName: fontSerifBold
+  serif-italic:
+    parent: bodytext
+    fontName: fontSerifItalic
+  serif-bold-italic:
+    parent: bodytext
+    fontName: fontSerifBoldItalic
