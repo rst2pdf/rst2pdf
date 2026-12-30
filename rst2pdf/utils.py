@@ -14,24 +14,29 @@ from .styles import adjustUnits
 PageCounter = None
 
 
-def _join_quoted_lines(lines):
-    """Yield commands, joining lines when a quoted argument spans several.
+def _join_annotation_lines(lines):
+    """Yield (line number, command), joining the lines of a TextAnnotation.
 
-    A line whose quotes are not closed is joined with the following line(s),
-    separated by a newline, until the quotes balance. If they never do, the
-    remaining text is yielded as-is so that the lexer reports the problem.
+    A TextAnnotation whose quotes are not closed is joined with the following
+    line(s), separated by a newline, until the quotes balance. The line number
+    is that of its first line. If the quotes never balance, only that first line
+    is yielded, so that the lexer reports the problem there.
     """
-    pending = None
-    for line in lines:
-        pending = line if pending is None else pending + '\n' + line
-        try:
-            list(shlex.shlex(pending, punctuation_chars=True))
-        except ValueError:
-            continue
-        yield pending
-        pending = None
-    if pending is not None:
-        yield pending
+    lines = list(lines)
+    i = 0
+    while i < len(lines):
+        command, used = lines[i], 1
+        if command.split()[:1] == ['TextAnnotation']:
+            for end in range(i + 1, len(lines) + 1):
+                joined = '\n'.join(lines[i:end])
+                try:
+                    list(shlex.shlex(joined, punctuation_chars=True))
+                except ValueError:
+                    continue
+                command, used = joined, end - i
+                break
+        yield i + 1, command
+        i += used
 
 
 def parseRaw(data, node):
@@ -56,10 +61,25 @@ def parseRaw(data, node):
         PageCounter = pc
 
     elements = []
-    for line in _join_quoted_lines(data.splitlines()):
+    for line_number, line in _join_annotation_lines(data.splitlines()):
         lexer = shlex.shlex(line, punctuation_chars=True)
         lexer.whitespace += ','
-        tokens = list(lexer)
+        tokens = []
+        try:
+            # extend() keeps the tokens read before an error
+            tokens.extend(lexer)
+        except ValueError as error:
+            command = " in TextAnnotation" if tokens[:1] == ['TextAnnotation'] else ""
+            location = f"line {line_number} of raw PDF content"
+            source = node.get('source') if node is not None else None
+            if source:
+                location += f" from {source}"
+            else:
+                location += (
+                    f" (Docutils reports the directive {nodeid(node)}. "
+                    "For a sliced include, this can be relative to the slice.)"
+                )
+            raise ValueError(f"{error}{command} at {location}") from error
         if not tokens:
             continue  # Empty line
         command = tokens[0]
