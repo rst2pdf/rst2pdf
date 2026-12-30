@@ -85,14 +85,18 @@ class StyleSheet(object):
         else:
             self.PATH = os.path.abspath(os.path.dirname(__file__))
 
-        # flist is a list of stylesheet filenames.
-        # They will be loaded and merged in order.
-        # but the two default stylesheets will always
-        # be loaded first
-        flist = [
-            os.path.join(self.PATH, 'styles', 'styles.yaml'),
-            os.path.join(self.PATH, 'styles', 'default.yaml'),
-        ] + flist
+        # Load the base styles before user styles. In a frozen application
+        # the data files may be extracted away from the executable.
+        def default_sheet(name):
+            bundled = os.path.join(self.PATH, 'styles', name)
+            if not os.path.isfile(bundled):
+                for directory in style_path or []:
+                    candidate = os.path.join(os.path.expanduser(directory), name)
+                    if os.path.isfile(candidate):
+                        return os.path.abspath(candidate)
+            return bundled
+
+        flist = [default_sheet('styles.yaml'), default_sheet('default.yaml')] + flist
 
         self.def_dpi = def_dpi
         if font_path is None:
@@ -100,9 +104,7 @@ class StyleSheet(object):
         font_path += ['.', os.path.join(self.PATH, 'fonts')]
         self.FontSearchPath = list(map(os.path.expanduser, font_path))
 
-        if style_path is None:
-            style_path = []
-        style_path += [
+        style_path = list(style_path or []) + [
             '.',
             os.path.join(self.PATH, 'styles'),
             '~/.rst2pdf/styles',
