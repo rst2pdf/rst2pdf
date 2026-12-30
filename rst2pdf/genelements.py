@@ -33,6 +33,7 @@
 #
 #####################################################################################
 
+import re
 from copy import copy
 
 import docutils.nodes
@@ -1098,12 +1099,17 @@ class HandleAdmonition(
 class HandleMath(NodeHandler, docutils.nodes.math_block, docutils.nodes.math):
     def gather_elements(self, client, node, style):
         label = node.attributes.get('label')
+        # Sphinx keeps blank-line-separated equations in one math block.
+        # Single line breaks just wrap the source of an equation.
+        equations = re.split(r'\n(?:[ \t]*\n)+', node.astext().strip())
         return [
             Math(
-                node.astext(),
-                label,
+                equation.replace('\n', ' '),
+                label if i == 0 else None,
                 style,
             )
+            for i, equation in enumerate(equations)
+            if equation
         ]
 
     def get_text(self, client, node, replaceEnt):
