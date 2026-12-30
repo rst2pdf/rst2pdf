@@ -45,7 +45,7 @@ Tests are in ``tests`` directory. Within this folder:
 * ``input`` holds the instructions for running a test.
 
   - ``[name].rst`` holds the rst source for the test
-  - ``[name].style`` has any stylesheet that should be applied for this test
+  - ``[name].yaml`` has any stylesheet that should be applied for this test
   - ``[name].cli`` allows adding extra commands to the test (look for examples)
   - ``[name].depends`` allows specifying dependencies for the test, so that in
     case they aren't met, the test is skipped. Each dependency should be added
