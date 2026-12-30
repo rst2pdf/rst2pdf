@@ -273,6 +273,15 @@ class HandleTarget(NodeHandler, docutils.nodes.target):
 class HandleInline(NodeHandler, docutils.nodes.inline):
     def get_pre_post(self, client, node, replaceEnt):
         if node['classes'] and node['classes'][0]:
+            # Sphinx wraps :ref: labels in a std inline. Falling back to
+            # the normal style here overrides the enclosing link's color.
+            if (
+                isinstance(node.parent, docutils.nodes.reference)
+                and node['classes'][0] == 'std'
+                and 'std-ref' in node['classes']
+                and 'std' not in client.styles.stylesheet
+            ):
+                return '', ''
             r = client.styleToTags(node['classes'][0])
             if r:
                 return r
