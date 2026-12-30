@@ -1382,13 +1382,18 @@ You can use the ``linenos`` option to display line numbers:
    def myFun(x,y):
        print x+y
 
-You can use the ``hl_lines`` option to emphasize certain lines by dimming the
-other lines. This parameter takes a space separated list of line numbers. The
-other lines are then styled with the class ``pygments_diml`` that defaults to
-gray. For example, to highlight ``print "line a"`` and ``print "line b"``:
+Use the ``hl_lines`` option (also called ``emphasize-lines``) to highlight
+specific lines. The other lines use the ``pygments-diml`` class, which defaults
+to gray.
+
+Separate line numbers and ranges with spaces or commas, or mix both.
+For example, ``2 4, 7, 10-15`` highlights lines 2, 4, 7 and 10 through 15
+inclusive. Use ``10-`` to highlight line 10 through the end of the block.
+
+The following block highlights ``print "line a"`` and ``print "line b"``.
 
 .. code-block:: python
-   :hl_lines: 2 3
+   :hl_lines: 2-3
 
    def myFun(x,y):
        print "line a"

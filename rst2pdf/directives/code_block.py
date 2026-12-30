@@ -275,7 +275,15 @@ def code_block_directive(
         )
 
     # parse content with pygments and add to code_block element
-    for cls, value in DocutilsInterface(content, language, options):
+    tokens = DocutilsInterface(content, language, options)
+    if hl_lines and not withln:
+        # Pygments can return several lines as one token, e.g. for plain text.
+        tokens = (
+            (cls, line)
+            for cls, value in tokens
+            for line in value.splitlines(keepends=True)
+        )
+    for cls, value in tokens:
         if hl_lines and lineno not in hl_lines:
             cls = "diml"
         if withln and "\n" in value:
@@ -307,7 +315,7 @@ def code_block_directive(
             if "\n" in value:
                 lineno = lineno + value.count("\n")
             # insert as Text to decrease the verbosity of the output.
-            code_block += nodes.Text(value, value)
+            code_block += nodes.Text(value)
         else:
             if "\n" in value:
                 lineno = lineno + value.count("\n")
@@ -321,6 +329,33 @@ def code_block_directive(
 # ::
 #
 # Move to separated module??
+
+
+class HighlightLines:
+    """Match one-based line numbers without expanding ranges."""
+
+    def __init__(self, argument):
+        self.ranges = []
+        for group in directives.unchanged_required(argument).split(','):
+            if not group.strip():
+                raise ValueError('expected a line number or range')
+            for item in group.split():
+                first, dash, last = item.partition('-')
+                start = directives.positive_int(first)
+                if not dash:
+                    end = start
+                elif last:
+                    end = directives.positive_int(last)
+                    if end < start:
+                        raise ValueError('line range ends before it starts')
+                else:
+                    end = None
+                self.ranges.append((start, end))
+
+    def __contains__(self, line):
+        return any(
+            start <= line and (end is None or line <= end) for start, end in self.ranges
+        )
 
 
 def zero_or_positive_int(argument):
@@ -393,8 +428,8 @@ code_block_directive.options = {
     'linenos': directives.unchanged,
     'linenos_offset': zero_or_positive_int,
     'tab-width': directives.unchanged,
-    'hl_lines': directives.positive_int_list,
-    'emphasize-lines': directives.positive_int_list,
+    'hl_lines': HighlightLines,
+    'emphasize-lines': HighlightLines,
     # generic
     'stripnl': string_bool,
     'stripall': string_bool,
