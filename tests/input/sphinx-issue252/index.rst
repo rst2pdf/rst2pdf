@@ -26,17 +26,16 @@ The :eq:`euler` label should point at this equation:
    :label: euler
 
 
-
-Non-working examples
---------------------
-
-This below should go in two lines:
+These equations should appear on separate lines:
 
 .. math::
 
    (a + b)^2 = a^2 + 2ab + b^2
 
    (a - b)^2 = a^2 - 2ab + b^2
+
+Non-working examples
+--------------------
 
 Aligned equations:
    
