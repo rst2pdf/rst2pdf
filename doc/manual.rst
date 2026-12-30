@@ -780,7 +780,7 @@ Styles in Detail
 
 At the top level there is a bit of an outlier: ``linkColor``. You can specify any color name or a hex value::
 
-  linkColor: #330099
+  linkColor: "#330099"
 
 Most of the other elements for colours and formatting are in the `styles` section.
 
