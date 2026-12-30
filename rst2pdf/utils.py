@@ -14,6 +14,31 @@ from .styles import adjustUnits
 PageCounter = None
 
 
+def _join_annotation_lines(lines):
+    """Yield (line number, command), joining the lines of a TextAnnotation.
+
+    A TextAnnotation whose quotes are not closed is joined with the following
+    line(s), separated by a newline, until the quotes balance. The line number
+    is that of its first line. If the quotes never balance, only that first line
+    is yielded, so that the lexer reports the problem there.
+    """
+    lines = list(lines)
+    i = 0
+    while i < len(lines):
+        command, used = lines[i], 1
+        if command.split()[:1] == ['TextAnnotation']:
+            for end in range(i + 1, len(lines) + 1):
+                joined = '\n'.join(lines[i:end])
+                try:
+                    list(shlex.shlex(joined, punctuation_chars=True))
+                except ValueError:
+                    continue
+                command, used = joined, end - i
+                break
+        yield i + 1, command
+        i += used
+
+
 def parseRaw(data, node):
     """Parse and process a simple DSL to handle creation of flowables.
 
@@ -26,7 +51,7 @@ def parseRaw(data, node):
     * Spacer width, height
     * Transition
     * SetPageCounter
-    * TextAnnotation "text of annotation" x_begin=-1 y_begin=-1 x_end=-1 y_end=-1
+    * TextAnnotation "text of annotation (may span several lines)" x_begin=-1 y_begin=-1 x_end=-1 y_end=-1
 
     """
     global PageCounter
@@ -36,7 +61,7 @@ def parseRaw(data, node):
         PageCounter = pc
 
     elements = []
-    for line_number, line in enumerate(data.splitlines(), start=1):
+    for line_number, line in _join_annotation_lines(data.splitlines()):
         lexer = shlex.shlex(line, punctuation_chars=True)
         lexer.whitespace += ','
         tokens = []

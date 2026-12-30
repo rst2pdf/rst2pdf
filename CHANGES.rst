@@ -11,6 +11,7 @@
     render 25% smaller (using the standard 96 dpi SVG/CSS conversion), and text sized in ``px`` renders at
     its intended proportion relative to the drawing.
 * Fixed: sphinx-build now exits with a non-zero status when rst2pdf cannot generate a PDF (PR #1327)
+* Fixed: ``TextAnnotation`` text can now span multiple lines (issue #1264)
 * Fixed: Sphinx builds no longer fail with "format not resolved" when a document has citations (PR #1319)
 * Fixed: ``keepWithNext`` is now honoured when the document is built more than once (such as when
   a header or footer contains ``###Total###``). (PR #1310)
