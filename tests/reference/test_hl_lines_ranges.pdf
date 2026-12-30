@@ -1,0 +1,314 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageLabels 10 0 R /PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author () /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Highlighting line ranges) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Length 5341
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 741.0236 cm
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL 143.3942 0 Td (Highlighting line ranges) Tj T* -143.3942 0 Td ET
+Q
+Q
+q
+1 0 0 1 57.02362 693.0236 cm
+q
+BT 1 0 0 1 0 2 Tm 12 TL /F1 10 Tf 0 0 0 rg (Lines 2, 4, 7 and 10 through 15 should stand out.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 479.8236 cm
+q
+q
+1 0 0 1 0 0 cm
+q
+1 0 0 1 6.6 6.6 cm
+q
+.662745 .662745 .662745 RG
+.5 w
+.941176 .972549 1 rg
+n -6 -6 480.0283 204 re B*
+Q
+q
+.941176 .972549 1 rg
+n 0 180 18 12 re f*
+.941176 .972549 1 rg
+n 18 180 6 12 re f*
+.941176 .972549 1 rg
+n 24 180 6 12 re f*
+.941176 .972549 1 rg
+n 30 180 30 12 re f*
+.941176 .972549 1 rg
+n 60 180 0 12 re f*
+.941176 .972549 1 rg
+n 0 168 18 12 re f*
+.941176 .972549 1 rg
+n 18 168 6 12 re f*
+.941176 .972549 1 rg
+n 24 168 6 12 re f*
+.941176 .972549 1 rg
+n 30 168 36 12 re f*
+.941176 .972549 1 rg
+n 66 168 0 12 re f*
+.941176 .972549 1 rg
+n 0 156 18 12 re f*
+.941176 .972549 1 rg
+n 18 156 6 12 re f*
+.941176 .972549 1 rg
+n 24 156 6 12 re f*
+.941176 .972549 1 rg
+n 30 156 36 12 re f*
+.941176 .972549 1 rg
+n 66 156 0 12 re f*
+.941176 .972549 1 rg
+n 0 144 18 12 re f*
+.941176 .972549 1 rg
+n 18 144 6 12 re f*
+.941176 .972549 1 rg
+n 24 144 6 12 re f*
+.941176 .972549 1 rg
+n 30 144 24 12 re f*
+.941176 .972549 1 rg
+n 54 144 0 12 re f*
+.941176 .972549 1 rg
+n 0 132 18 12 re f*
+.941176 .972549 1 rg
+n 18 132 6 12 re f*
+.941176 .972549 1 rg
+n 24 132 6 12 re f*
+.941176 .972549 1 rg
+n 30 132 60 12 re f*
+.941176 .972549 1 rg
+n 90 132 0 12 re f*
+.941176 .972549 1 rg
+n 0 120 18 12 re f*
+.941176 .972549 1 rg
+n 18 120 6 12 re f*
+.941176 .972549 1 rg
+n 24 120 6 12 re f*
+.941176 .972549 1 rg
+n 30 120 18 12 re f*
+.941176 .972549 1 rg
+n 48 120 0 12 re f*
+.941176 .972549 1 rg
+n 0 108 18 12 re f*
+.941176 .972549 1 rg
+n 18 108 6 12 re f*
+.941176 .972549 1 rg
+n 24 108 6 12 re f*
+.941176 .972549 1 rg
+n 30 108 30 12 re f*
+.941176 .972549 1 rg
+n 60 108 0 12 re f*
+.941176 .972549 1 rg
+n 0 96 18 12 re f*
+.941176 .972549 1 rg
+n 18 96 6 12 re f*
+.941176 .972549 1 rg
+n 24 96 6 12 re f*
+.941176 .972549 1 rg
+n 30 96 48 12 re f*
+.941176 .972549 1 rg
+n 78 96 0 12 re f*
+.941176 .972549 1 rg
+n 0 84 18 12 re f*
+.941176 .972549 1 rg
+n 18 84 6 12 re f*
+.941176 .972549 1 rg
+n 24 84 6 12 re f*
+.941176 .972549 1 rg
+n 30 84 24 12 re f*
+.941176 .972549 1 rg
+n 54 84 0 12 re f*
+.941176 .972549 1 rg
+n 0 72 18 12 re f*
+.941176 .972549 1 rg
+n 18 72 6 12 re f*
+.941176 .972549 1 rg
+n 24 72 6 12 re f*
+.941176 .972549 1 rg
+n 30 72 30 12 re f*
+.941176 .972549 1 rg
+n 60 72 0 12 re f*
+.941176 .972549 1 rg
+n 0 60 18 12 re f*
+.941176 .972549 1 rg
+n 18 60 6 12 re f*
+.941176 .972549 1 rg
+n 24 60 6 12 re f*
+.941176 .972549 1 rg
+n 30 60 30 12 re f*
+.941176 .972549 1 rg
+n 60 60 0 12 re f*
+.941176 .972549 1 rg
+n 0 48 18 12 re f*
+.941176 .972549 1 rg
+n 18 48 6 12 re f*
+.941176 .972549 1 rg
+n 24 48 6 12 re f*
+.941176 .972549 1 rg
+n 30 48 54 12 re f*
+.941176 .972549 1 rg
+n 84 48 0 12 re f*
+.941176 .972549 1 rg
+n 0 36 18 12 re f*
+.941176 .972549 1 rg
+n 18 36 6 12 re f*
+.941176 .972549 1 rg
+n 24 36 6 12 re f*
+.941176 .972549 1 rg
+n 30 36 36 12 re f*
+.941176 .972549 1 rg
+n 66 36 0 12 re f*
+.941176 .972549 1 rg
+n 0 24 18 12 re f*
+.941176 .972549 1 rg
+n 18 24 6 12 re f*
+.941176 .972549 1 rg
+n 24 24 6 12 re f*
+.941176 .972549 1 rg
+n 30 24 24 12 re f*
+.941176 .972549 1 rg
+n 54 24 0 12 re f*
+.941176 .972549 1 rg
+n 0 12 18 12 re f*
+.941176 .972549 1 rg
+n 18 12 6 12 re f*
+.941176 .972549 1 rg
+n 24 12 6 12 re f*
+.941176 .972549 1 rg
+n 30 12 24 12 re f*
+.941176 .972549 1 rg
+n 54 12 0 12 re f*
+.941176 .972549 1 rg
+n 0 0 18 12 re f*
+.941176 .972549 1 rg
+n 18 0 6 12 re f*
+.941176 .972549 1 rg
+n 24 0 6 12 re f*
+.941176 .972549 1 rg
+n 30 0 54 12 re f*
+BT 1 0 0 1 0 182 Tm 12 TL /F3 10 Tf .666667 .666667 .666667 rg ( 1 ) Tj (-) Tj ( ) Tj (apple) Tj 0 0 0 rg  T* ( 2 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (banana) Tj .666667 .666667 .666667 rg  T* ( 3 ) Tj (-) Tj ( ) Tj (cherry) Tj 0 0 0 rg  T* ( 4 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (date) Tj .666667 .666667 .666667 rg  T* ( 5 ) Tj (-) Tj ( ) Tj (elderberry) Tj  T* ( 6 ) Tj (-) Tj ( ) Tj (fig) Tj 0 0 0 rg  T* ( 7 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (grape) Tj .666667 .666667 .666667 rg  T* ( 8 ) Tj (-) Tj ( ) Tj (honeydew) Tj  T* ( 9 ) Tj (-) Tj ( ) Tj (kiwi) Tj 0 0 0 rg  T* (10 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (lemon) Tj  T* (11 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (mango) Tj  T* (12 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (nectarine) Tj  T* (13 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (orange) Tj  T* (14 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (pear) Tj  T* (15 ) Tj (-) Tj .733333 .733333 .733333 rg ( ) Tj 0 0 0 rg (plum) Tj .666667 .666667 .666667 rg  T* (16 ) Tj (-) Tj ( ) Tj (raspberry) Tj T* ET
+Q
+Q
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 459.8236 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 10 Tf 12 TL (Only the first line should be dimmed.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 402.6236 cm
+q
+q
+1 0 0 1 0 0 cm
+q
+1 0 0 1 6.6 6.6 cm
+q
+.662745 .662745 .662745 RG
+.5 w
+.941176 .972549 1 rg
+n -6 -6 480.0283 48 re B*
+Q
+q
+.941176 .972549 1 rg
+n 0 24 60 12 re f*
+BT 1 0 0 1 0 26 Tm 12 TL /F3 10 Tf .666667 .666667 .666667 rg (First line) Tj T* 0 0 0 rg (Second line) Tj T* (Third line) Tj T* ET
+Q
+Q
+Q
+Q
+Q
+ 
+endstream
+endobj
+10 0 obj
+<<
+/Nums [ 0 11 0 R ]
+>>
+endobj
+11 0 obj
+<<
+/S /D /St 1
+>>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000073 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000340 00000 n 
+0000000445 00000 n 
+0000000648 00000 n 
+0000000735 00000 n 
+0000001016 00000 n 
+0000001075 00000 n 
+0000006467 00000 n 
+0000006508 00000 n 
+trailer
+<<
+/ID 
+[<ec9d4afdc1969add82f954e2f0f0bea3><ec9d4afdc1969add82f954e2f0f0bea3>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 12
+>>
+startxref
+6542
+%%EOF
