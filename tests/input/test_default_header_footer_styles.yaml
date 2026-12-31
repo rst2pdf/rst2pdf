@@ -1,0 +1,17 @@
+pageSetup:
+  size: A6
+
+pageTemplates:
+  mainPage:
+    defaultHeader: Field notes
+    defaultFooter: 'Page ###Page### of ###Total###'
+
+styles:
+  header:
+    alignment: TA_RIGHT
+    fontName: Helvetica-Bold
+    textColor: '#184566'
+  footer:
+    alignment: TA_CENTER
+    textColor: '#0b6354'
+    width: 100%

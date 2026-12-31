@@ -385,6 +385,7 @@ class StyleSheet(object):
 
         # Get styles from all stylesheets in order
         self.stylesheet = {}
+        self.overridden_styles = set()
         self.styles = []
         self.linkColor = 'navy'
         # FIXME: linkColor should probably not be a global
@@ -429,6 +430,7 @@ class StyleSheet(object):
                     sdict['name'] = skey
                 # If the style already exists, update it
                 if skey in self.stylesheet:
+                    self.overridden_styles.add(skey)
                     self.stylesheet[skey].update(sdict)
                 else:  # New style
                     self.stylesheet[skey] = sdict

@@ -997,9 +997,16 @@ class HeaderOrFooter(object):
             if not items:
                 items = pageobj.template.get(self.defaultloc)
                 if items:
-                    items = self.client.gen_elements(
-                        publish_secondary_doctree(items, self.client.doctree, None)
-                    )
+                    tree = publish_secondary_doctree(items, self.client.doctree, None)
+                    if self.loc in pageobj.styles.overridden_styles:
+                        # As for a header or footer directive, style the content
+                        # without also applying a width to the document node.
+                        items = self.client.gather_elements(
+                            tree, style=pageobj.styles[self.loc]
+                        )
+                    else:
+                        # Keep the body text layout of existing templates.
+                        items = self.client.gen_elements(tree)
             if items:
                 if isinstance(items, list):
                     items = items[:]
