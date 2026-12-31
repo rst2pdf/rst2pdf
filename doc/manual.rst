@@ -587,6 +587,11 @@ in a UTF-8 file. For example, ``footer.rst`` can contain a table.
 
 The file can also include the corresponding ``.. header::`` or ``.. footer::``
 directive. Both forms support substitutions defined in the document.
+Relative image paths start in the directory of the file that defines the
+image. For example, a footer that uses ``|logo|`` from ``guide.rst`` looks
+for that image beside ``guide.rst``. An image declared in ``footer.rst``
+is relative to ``footer.rst``.
+
 Use ``--header-file`` and ``--footer-file`` on the command line, or
 ``header_file`` and ``footer_file`` in the configuration file. Relative paths
 start in the working directory.

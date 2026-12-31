@@ -531,13 +531,14 @@ class RstToPdf(object):
             if node is None:
                 raise ValueError(f'{path} has no {name} directive')
 
-        # Resolve images relative to the file that defines the decoration.
-        basedir = self.basedir
-        try:
-            self.basedir = str(path.resolve().parent)
-            return self.gather_elements(node, style=self.styles[name])
-        finally:
-            self.basedir = basedir
+        # Docutils keeps the defining file on images copied from substitutions.
+        # Leave images from the main document relative to its usual basedir.
+        for image in node.findall(docutils.nodes.image):
+            if image.source == self.doctree.get('source') or '://' in image['uri']:
+                continue
+            source = Path(image.source or path)
+            image['uri'] = str(source.resolve().parent / image['uri'])
+        return self.gather_elements(node, style=self.styles[name])
 
     def find_cover(self, template_dirs):
         """Return the path to the custom cover template, or None if not found."""
