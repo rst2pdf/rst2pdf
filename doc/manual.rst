@@ -1170,19 +1170,22 @@ template.
 You can see an example of this in the *Montecristo* folder in the source
 package.
 
+Template headers and footers use body text formatting unless you set their
+respective ``header`` or ``footer`` style in your stylesheet.
+
 The supported page template options and their defaults are:
 
 * ``showHeader`` : True
 
 * ``defaultHeader`` : None
 
-  Has the same effect as the header directive in the document.
+  Supplies a header when the document and command line do not specify one.
 
 * ``showFooter`` : True
 
 * ``defaultFooter`` : None
 
-  Has the same effect as the footer directive in the document.
+  Supplies a footer when the document and command line do not specify one.
 
 * ``background``: None
 
