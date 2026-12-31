@@ -641,6 +641,12 @@ class HandleListItem(NodeHandler, docutils.nodes.list_item):
         if b and b in "*+-":
             b = getattr(bStyle, 'bulletText', u'\u2022')
 
+        # The marker is already the text of its own table cell. Leaving
+        # bulletText on the paragraph style makes ReportLab draw it twice.
+        bStyle.bulletText = None
+        if getattr(bStyle, 'bulletColor', None) is not None:
+            bStyle.textColor = bStyle.bulletColor
+
         # The style has information about the bullet:
         #
         # bulletFontSize

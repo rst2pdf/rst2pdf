@@ -913,6 +913,10 @@ Example:
 
 The bullets can be complex to style, but there are some tricks that might help. The vertical space before and after the list and item elements are controlled by the ``spaceBefore`` and ``spaceAfter`` properties. Also these lists are *tables* so those styles also apply.
 
+Use ``bulletText`` to change the marker for an unordered list. Numbered lists
+keep their numbers. Set ``bulletColor`` to change the marker colour without
+changing the item text. Quote hexadecimal colours so YAML treats them as values.
+
 Example:
 
 .. code-block:: yaml
@@ -920,7 +924,7 @@ Example:
   bulletFontName: Helvetica
   bulletFontSize: 10
   bulletText: "\u2022"
-  bulletIndent: 0
+  bulletColor: "#006699"
 
 See also:
 

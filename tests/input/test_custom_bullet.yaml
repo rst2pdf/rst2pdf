@@ -1,0 +1,7 @@
+styles:
+  bullet-list:
+    bulletColor: "#006699"
+  custom-marker:
+    parent: bullet-list
+    bulletText: "x"
+    bulletColor: "#cc3300"
