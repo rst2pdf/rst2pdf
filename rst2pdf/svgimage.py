@@ -23,9 +23,11 @@ class SVGImage(Flowable):
         self.doc = svg2rlg(filename)
         self.imageWidth = width
         self.imageHeight = height
-        x1, y1, x2, y2 = self.doc.getBounds()
-        # Actually, svg2rlg's getBounds seems broken.
-        self._w, self._h = x2, y2
+        # Use the SVG viewport. Shape bounds can include clipped geometry.
+        self._w, self._h = self.doc.width, self.doc.height
+        if not self._w or not self._h:
+            # Keep the existing fallback for SVGs without a complete viewport.
+            self._w, self._h = self.doc.getBounds()[2:]
         if not self.imageWidth:
             self.imageWidth = self._w
         if not self.imageHeight:
