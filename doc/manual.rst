@@ -133,9 +133,13 @@ PDF Options
    * - ``--baseurl=URL``
      - The base URL for relative URLs.
    * - ``--header=HEADER``
-     - Page header if not specified in the document.
+     - Default page header. Use ``\n`` for a line break.
+   * - ``--header-file=FILE``
+     - Read the default page header from a reStructuredText file.
    * - ``--footer=FOOTER``
-     - Page footer if not specified in the document.
+     - Default page footer. Use ``\n`` for a line break.
+   * - ``--footer-file=FILE``
+     - Read the default page footer from a reStructuredText file.
    * - ``--first-page-on-right``
      - When using double-sided pages, the first page will start on the right-hand side (Book Style).
    * - ``--blank-first-page``
@@ -241,8 +245,14 @@ The table below provides detailed descriptions of the available configuration op
    * - ``header``
      - Default page header. Use ``null`` for no header.
      - ``null``
+   * - ``header_file``
+     - Path to a reStructuredText file to use in place of ``header``.
+     - ``null``
    * - ``footer``
      - Default page footer. Use ``null`` for no footer.
+     - ``null``
+   * - ``footer_file``
+     - Path to a reStructuredText file to use in place of ``footer``.
      - ``null``
    * - ``fit_mode``
      - Handle oversized literal blocks. Options: ``shrink``, ``truncate``, ``overflow``.
@@ -546,8 +556,48 @@ magic tokens will be replaced (More may be added as rst2pdf evolves):
     play with `page counters`_ this number will probably be wrong.
 
 Headers and footers are visible by default but they can be disabled by specific
-`Page Templates`_ for example, cover pages. You can also set headers and footers
-via `command line options` or the `configuration file`_.
+`Page Templates`_ for example, cover pages.
+
+For a two-line footer, use a line break or ``\n`` in the text you pass to
+``--footer`` or ``--header``.
+
+.. code-block:: console
+
+   $ rst2pdf guide.rst --footer='###Title###\nPage ###Page### of ###Total###'
+
+In the `configuration file`_, use double quotes around the text.
+
+.. code-block:: ini
+
+   [general]
+   footer="###Title###\nPage ###Page### of ###Total###"
+
+To share a formatted header or footer across documents, save the rST content
+in a UTF-8 file. For example, ``footer.rst`` can contain a table.
+
+.. code-block:: rst
+
+   +-------------+--------------------------------+
+   | ###Title### | Page ###Page### of ###Total### |
+   +-------------+--------------------------------+
+
+.. code-block:: console
+
+   $ rst2pdf guide.rst --footer-file=footer.rst
+
+The file can also include the corresponding ``.. header::`` or ``.. footer::``
+directive. Both forms support substitutions defined in the document.
+Relative image paths start in the directory of the file that defines the
+image. For example, a footer that uses ``|logo|`` from ``guide.rst`` looks
+for that image beside ``guide.rst``. An image declared in ``footer.rst``
+is relative to ``footer.rst``.
+
+Use ``--header-file`` and ``--footer-file`` on the command line, or
+``header_file`` and ``footer_file`` in the configuration file. Relative paths
+start in the working directory.
+
+A header or footer in the document takes precedence over the corresponding
+default. The last command-line option for each overrides the configuration file.
 
 If you want to do things like "put the page number on the *out* side of the
 page, check `The oddeven directive`_

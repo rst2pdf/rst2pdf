@@ -47,6 +47,7 @@ from urllib.parse import urlunparse
 from os.path import abspath, dirname, expanduser, join
 from copy import copy, deepcopy
 from optparse import OptionParser
+from pathlib import Path
 
 import docutils.readers.doctree
 import docutils.core
@@ -506,6 +507,39 @@ class RstToPdf(object):
             style=style,
         )
 
+    def _load_decoration(self, name, path):
+        """Read a shared header or footer with the main document's substitutions."""
+        tree = publish_secondary_doctree(
+            path.read_text(encoding='utf-8'),
+            self.doctree,
+            str(path),
+            settings_overrides={
+                'halt_level': 3,
+                'language_code': self.docutils_language,
+                'doctitle_xform': False,
+                'docinfo_xform': False,
+            },
+        )
+        if self.record_dependencies is not None:
+            self.record_dependencies.add(path, *tree.settings.record_dependencies.list)
+
+        # Accept the contents alone or an existing header/footer directive.
+        decoration = next(tree.findall(docutils.nodes.decoration), None)
+        node = tree
+        if decoration is not None:
+            node = next((n for n in decoration if n.tagname == name), None)
+            if node is None:
+                raise ValueError(f'{path} has no {name} directive')
+
+        # Docutils keeps the defining file on images copied from substitutions.
+        # Leave images from the main document relative to its usual basedir.
+        for image in node.findall(docutils.nodes.image):
+            if image.source == self.doctree.get('source') or '://' in image['uri']:
+                continue
+            source = Path(image.source or path)
+            image['uri'] = str(source.resolve().parent / image['uri'])
+        return self.gather_elements(node, style=self.styles[name])
+
     def find_cover(self, template_dirs):
         """Return the path to the custom cover template, or None if not found."""
         for directory in [*template_dirs, os.getcwd()]:
@@ -629,6 +663,14 @@ class RstToPdf(object):
 
         try:
             elements = self.gen_elements(self.doctree)
+            # Document directives have already replaced any defaults.
+            for name in ('header', 'footer'):
+                value = self.decoration[name]
+                if isinstance(value, Path):
+                    self.decoration[name] = self._load_decoration(name, value)
+                elif isinstance(value, str):
+                    lines = value.replace(r'\n', '\n').splitlines()
+                    self.decoration[name] = '<br/>'.join(lines)
         except Exception as e:
             if log.isEnabledFor(logging.INFO):
                 # Log exception with traceback if more detailed logging has been set
@@ -1054,10 +1096,10 @@ class HeaderOrFooter(object):
                             row[c] = self.replaceTokens([cell], canv, doc, smarty)[0]
                 elems[i] = DelayedTable(data, e._colWidths, e.style)
             elif isinstance(e, BoundByWidth):
-                for index, item in enumerate(e.content):
-                    if isinstance(item, Paragraph):
-                        e.content[index] = Paragraph(replace(item.text), item.style)
-                elems[i] = e
+                # Keep the original tokens for later pages and layout passes.
+                bounded = copy(e)
+                bounded.content = self.replaceTokens(list(e.content), canv, doc, smarty)
+                elems[i] = bounded
             elif isinstance(e, OddEven):
                 odd = self.replaceTokens([e.odd], canv, doc, smarty)[0]
                 even = self.replaceTokens([e.even], canv, doc, smarty)[0]
@@ -1392,25 +1434,29 @@ def parse_commandline():
         ' and docutils localizations. Default="%s"' % def_lang,
     )
 
-    def_header = config.getValue("general", "header")
-    parser.add_option(
-        '--header',
-        metavar='HEADER',
-        default=def_header,
-        dest='header',
-        help='Page header if not specified in the document.'
-        ' Default="%s"' % def_header,
-    )
+    def store_decoration_file(option, opt, value, parser):
+        setattr(parser.values, option.dest, Path(value))
 
-    def_footer = config.getValue("general", "footer")
-    parser.add_option(
-        '--footer',
-        metavar='FOOTER',
-        default=def_footer,
-        dest='footer',
-        help='Page footer if not specified in the document.'
-        ' Default="%s"' % def_footer,
-    )
+    for name in ('header', 'footer'):
+        filename = config.getValue("general", name + "_file")
+        default = Path(filename) if filename else config.getValue("general", name)
+        parser.add_option(
+            '--' + name,
+            metavar=name.upper(),
+            default=default,
+            dest=name,
+            help='Page %s if not specified in the document. Default="%s"'
+            % (name, default),
+        )
+        parser.add_option(
+            f'--{name}-file',
+            metavar='FILE',
+            dest=name,
+            type='string',
+            action='callback',
+            callback=store_decoration_file,
+            help=f'Read the default page {name} from a reStructuredText file.',
+        )
 
     def_section_header_depth = config.getValue("general", "section_header_depth", 2)
     parser.add_option(
@@ -1961,7 +2007,7 @@ def add_extensions(options):
             module.install(createpdf, options)
 
 
-def publish_secondary_doctree(text, main_tree, source_path):
+def publish_secondary_doctree(text, main_tree, source_path, settings_overrides=None):
     # This is a hack so the text substitutions defined
     # in the document are available when we process the cover
     # page. See Issue 322
@@ -1985,7 +2031,12 @@ def publish_secondary_doctree(text, main_tree, source_path):
 
     # End of Issue 322 hack
 
-    return docutils.core.publish_doctree(text, reader=Reader(), source_path=source_path)
+    return docutils.core.publish_doctree(
+        text,
+        reader=Reader(),
+        source_path=source_path,
+        settings_overrides=settings_overrides,
+    )
 
 
 if __name__ == "__main__":
