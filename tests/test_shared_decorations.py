@@ -42,3 +42,34 @@ def test_shared_decorations_resolve_images_at_their_definition(tmp_path):
             (16, 16),
             (16, 16),
         ]
+
+
+def test_shared_decorations_expand_tokens_on_each_page_with_a_width(tmp_path):
+    style = tmp_path / 'widths.yaml'
+    style.write_text(
+        'styles:\n  header:\n    width: 90%\n  footer:\n    width: 100%\n',
+        encoding='utf-8',
+    )
+    output = tmp_path / 'guide.pdf'
+    subprocess.run(
+        [
+            'rst2pdf',
+            'test_shared_header_footer.rst',
+            '--header-file=decorations/header.rst',
+            '--footer-file=decorations/footer.rst',
+            '-s',
+            str(style),
+            '-o',
+            str(output),
+        ],
+        cwd=Path(__file__).parent / 'input',
+        check=True,
+    )
+
+    with pymupdf.open(output) as pdf:
+        assert len(pdf) == 2
+        for page, section in zip(pdf, ('Riverside', 'Hilltop')):
+            lines = page.get_text().splitlines()
+            # The section appears in the body and again in the shared header.
+            assert lines.count(section) == 2
+            assert f'Page {page.number + 1} of 2' in lines

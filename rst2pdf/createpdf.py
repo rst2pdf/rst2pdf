@@ -1096,10 +1096,10 @@ class HeaderOrFooter(object):
                             row[c] = self.replaceTokens([cell], canv, doc, smarty)[0]
                 elems[i] = DelayedTable(data, e._colWidths, e.style)
             elif isinstance(e, BoundByWidth):
-                for index, item in enumerate(e.content):
-                    if isinstance(item, Paragraph):
-                        e.content[index] = Paragraph(replace(item.text), item.style)
-                elems[i] = e
+                # Keep the original tokens for later pages and layout passes.
+                bounded = copy(e)
+                bounded.content = self.replaceTokens(list(e.content), canv, doc, smarty)
+                elems[i] = bounded
             elif isinstance(e, OddEven):
                 odd = self.replaceTokens([e.odd], canv, doc, smarty)[0]
                 even = self.replaceTokens([e.even], canv, doc, smarty)[0]
